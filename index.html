@@ -128,7 +128,7 @@ footer{text-align:center;color:#81919b;font-size:11px;padding:20px}
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 const firebaseConfig = {
  apiKey: "AIzaSyB3kbVF48RyEcwdU8Le_uxTKOkij4_H7MA",
@@ -141,8 +141,24 @@ const firebaseConfig = {
 
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
-
+const db = firebase.firestore();
 let mode = "login";
+
+async function saveUserProfile(user) {
+  if (!user) return;
+
+  const profileRef = db.collection("profiles").doc(user.uid);
+  const snapshot = await profileRef.get();
+
+  if (!snapshot.exists) {
+    await profileRef.set({
+      uid: user.uid,
+      name: user.displayName || "",
+      email: user.email || "",
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+  }
+}
 
 function showMessage(text,color="#b42318"){
  const el=document.getElementById("message");
@@ -225,7 +241,10 @@ function logout(){
 
 auth.onAuthStateChanged(user=>{
  if(user){
-  document.getElementById("loginScreen").classList.add("hidden");
+  saveUserProfile(user).catch(error => {
+    console.error("Profile save failed:", error);
+  });
+   document.getElementById("loginScreen").classList.add("hidden");
   document.getElementById("homeScreen").classList.remove("hidden");
   document.getElementById("navigation").classList.remove("hidden");
   document.getElementById("userEmail").textContent=user.email || "Google account";
