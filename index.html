@@ -43,6 +43,7 @@ nav button{background:white;color:#416174;padding:7px;font-size:11px}
 footer{text-align:center;color:#81919b;font-size:11px;padding:20px}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -71,41 +72,101 @@ footer{text-align:center;color:#81919b;font-size:11px;padding:20px}
    <br>
    <span class="link" onclick="resetPassword()">Forgot password?</span>
   </div>
+
   <p id="message" class="message"></p>
  </div>
 </div>
 
 <div id="homeScreen" class="container hidden">
+
  <div class="balance">
   <small>My Cash Balance</small>
   <div class="amount">Rs. 0.00</div>
+
   <div class="stats">
-   <div class="stat"><small>Pending Rewards</small><h3>Rs. 0.00</h3></div>
-   <div class="stat"><small>Ad Points</small><h3>0</h3></div>
+   <div class="stat">
+    <small>Pending Rewards</small>
+    <h3>Rs. 0.00</h3>
+   </div>
+   <div class="stat">
+    <small>Ad Points</small>
+    <h3>0</h3>
+   </div>
   </div>
+
   <button class="full" onclick="notice('Withdrawal system is not active yet.')">Withdraw Money</button>
  </div>
 
  <div class="card">
   <h3>Earn Money</h3>
+
   <div class="grid">
-   <div class="task" onclick="notice('App Install Tasks')"><div class="emoji">📲</div><strong>App Install</strong><small>Explore apps</small></div>
-   <div class="task" onclick="notice('Game Tasks')"><div class="emoji">🎮</div><strong>Game Tasks</strong><small>Play and complete</small></div>
-   <div class="task" onclick="notice('Surveys')"><div class="emoji">📝</div><strong>Surveys</strong><small>Share opinions</small></div>
-   <div class="task" onclick="notice('Daily Check-in')"><div class="emoji">🎁</div><strong>Daily Check-in</strong><small>Daily rewards</small></div>
-   <div class="task" onclick="notice('Referral')"><div class="emoji">👥</div><strong>Referral</strong><small>Invite friends</small></div>
-   <div class="task" onclick="notice('Offerwall')"><div class="emoji">💰</div><strong>Offerwall</strong><small>Sponsored offers</small></div>
-   <div class="task" onclick="notice('Watch Ads')"><div class="emoji">📺</div><strong>Watch Ads</strong><small>Ad rewards</small></div>
-   <div class="task" onclick="notice('Sponsored Challenges')"><div class="emoji">🏆</div><strong>Challenges</strong><small>Special tasks</small></div>
-   <div class="task" onclick="notice('Video Tasks')"><div class="emoji">▶️</div><strong>Video Tasks</strong><small>Sponsored videos</small></div>
-   <div class="task" onclick="notice('Advertiser Campaigns')"><div class="emoji">📢</div><strong>Advertise</strong><small>Promote your brand</small></div>
+   <div class="task" onclick="notice('App Install Tasks')">
+    <div class="emoji">📲</div>
+    <strong>App Install</strong>
+    <small>Explore apps</small>
+   </div>
+
+   <div class="task" onclick="notice('Game Tasks')">
+    <div class="emoji">🎮</div>
+    <strong>Game Tasks</strong>
+    <small>Play and complete</small>
+   </div>
+
+   <div class="task" onclick="notice('Surveys')">
+    <div class="emoji">📝</div>
+    <strong>Surveys</strong>
+    <small>Share opinions</small>
+   </div>
+
+   <div class="task" onclick="notice('Daily Check-in')">
+    <div class="emoji">🎁</div>
+    <strong>Daily Check-in</strong>
+    <small>Daily rewards</small>
+   </div>
+
+   <div class="task" onclick="notice('Referral')">
+    <div class="emoji">👥</div>
+    <strong>Referral</strong>
+    <small>Invite friends</small>
+   </div>
+
+   <div class="task" onclick="notice('Offerwall')">
+    <div class="emoji">💰</div>
+    <strong>Offerwall</strong>
+    <small>Sponsored offers</small>
+   </div>
+
+   <div class="task" onclick="notice('Watch Ads')">
+    <div class="emoji">📺</div>
+    <strong>Watch Ads</strong>
+    <small>Ad rewards</small>
+   </div>
+
+   <div class="task" onclick="notice('Sponsored Challenges')">
+    <div class="emoji">🏆</div>
+    <strong>Challenges</strong>
+    <small>Special tasks</small>
+   </div>
+
+   <div class="task" onclick="notice('Video Tasks')">
+    <div class="emoji">▶️</div>
+    <strong>Video Tasks</strong>
+    <small>Sponsored videos</small>
+   </div>
+
+   <div class="task" onclick="notice('Advertiser Campaigns')">
+    <div class="emoji">📢</div>
+    <strong>Advertise</strong>
+    <small>Promote your brand</small>
+   </div>
   </div>
  </div>
 
  <div class="card">
   <h3>My Account</h3>
- <h3 id="userName">Loading...</h3>
-   <p class="muted" id="userEmail"></p>
+  <h3 id="userName">Loading...</h3>
+  <p class="muted" id="userEmail"></p>
   <button class="full" onclick="logout()">Logout</button>
  </div>
 
@@ -114,6 +175,7 @@ footer{text-align:center;color:#81919b;font-size:11px;padding:20px}
   <p class="muted">Owned & Managed by ML x Alone</p>
   <p class="muted" style="margin-top:7px">Support: pocketmoneymk@gmail.com</p>
  </div>
+
 </div>
 
 <div id="navigation" class="hidden">
@@ -130,7 +192,9 @@ footer{text-align:center;color:#81919b;font-size:11px;padding:20px}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
 <script>
+
 const firebaseConfig = {
  apiKey: "AIzaSyB3kbVF48RyEcwdU8Le_uxTKOkij4_H7MA",
  authDomain: "pocket-money-4bf74.firebaseapp.com",
@@ -141,82 +205,103 @@ const firebaseConfig = {
 };
 
 firebase.initializeApp(firebaseConfig);
+
 const auth = firebase.auth();
 const db = firebase.firestore();
+
 let mode = "login";
 
-async function saveUserProfile(user) {
-  
-async function loadUserProfile(user) {
-  const doc = await db.collection("profiles")
-    .doc(user.uid).get();
-
-  if (doc.exists) {
-    const profile = doc.data();
-
-    document.getElementById("userName").textContent =
-      profile.name || "Pocket Money User";
-
-    document.getElementById("userEmail").textContent =
-      profile.email || user.email || "";
-  }
-}
-
-  if (!user) return;
-
-  const profileRef = db.collection("profiles").doc(user.uid);
-  const snapshot = await profileRef.get();
-
-  if (!snapshot.exists) {
-    await profileRef.set({
-      uid: user.uid,
-      name: user.displayName || "",
-      email: user.email || "",
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
-  }
-}
-
 function showMessage(text,color="#b42318"){
- const el=document.getElementById("message");
- el.style.color=color;
- el.textContent=text;
+ const el = document.getElementById("message");
+ el.style.color = color;
+ el.textContent = text;
+}
+
+async function saveUserProfile(user){
+ if(!user) return;
+
+ const profileRef = db.collection("profiles").doc(user.uid);
+ const snapshot = await profileRef.get();
+
+ if(!snapshot.exists){
+  await profileRef.set({
+   uid: user.uid,
+   name: user.displayName || "",
+   email: user.email || "",
+   createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  });
+ }
+}
+
+async function loadUserProfile(user){
+ const nameElement = document.getElementById("userName");
+ const emailElement = document.getElementById("userEmail");
+
+ nameElement.textContent =
+  user.displayName || user.email?.split("@")[0] || "Pocket Money User";
+
+ emailElement.textContent = user.email || "";
+
+ try{
+  const doc = await db.collection("profiles")
+   .doc(user.uid)
+   .get();
+
+  if(doc.exists){
+   const profile = doc.data();
+
+   nameElement.textContent =
+    profile.name || user.displayName || "Pocket Money User";
+
+   emailElement.textContent =
+    profile.email || user.email || "";
+  }
+ }catch(error){
+  console.error("Profile load failed:",error);
+ }
 }
 
 function switchMode(){
- mode = mode==="login" ? "signup" : "login";
+ mode = mode === "login" ? "signup" : "login";
+
  document.getElementById("formTitle").textContent =
-  mode==="signup" ? "Create Account" : "Welcome!";
+  mode === "signup" ? "Create Account" : "Welcome!";
+
  document.getElementById("formSubtitle").textContent =
-  mode==="signup" ? "Register with your email." : "Login to your account.";
+  mode === "signup" ? "Register with your email." : "Login to your account.";
+
  document.getElementById("emailButton").textContent =
-  mode==="signup" ? "Create Account" : "Login with Email";
+  mode === "signup" ? "Create Account" : "Login with Email";
+
  document.getElementById("switchLink").textContent =
-  mode==="signup" ? "Already have an account? Login" : "Create new account";
+  mode === "signup" ? "Already have an account? Login" : "Create new account";
+
  document.getElementById("password").autocomplete =
-  mode==="signup" ? "new-password" : "current-password";
+  mode === "signup" ? "new-password" : "current-password";
+
  showMessage("");
 }
 
 async function emailAction(){
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
 
  if(!email || !password){
   showMessage("Please enter your email and password.");
   return;
  }
- if(password.length<6){
+
+ if(password.length < 6){
   showMessage("Password must be at least 6 characters.");
   return;
  }
 
- const btn=document.getElementById("emailButton");
- btn.disabled=true;
+ const btn = document.getElementById("emailButton");
+ btn.disabled = true;
  showMessage("Please wait...","#087e72");
 
  try{
-  if(mode==="signup"){
+  if(mode === "signup"){
    await auth.createUserWithEmailAndPassword(email,password);
   }else{
    await auth.signInWithEmailAndPassword(email,password);
@@ -224,26 +309,34 @@ async function emailAction(){
  }catch(error){
   showMessage(error.message);
  }finally{
-  btn.disabled=false;
+  btn.disabled = false;
  }
 }
 
 async function googleLogin(){
+ const btn = document.getElementById("googleButton");
+ btn.disabled = true;
  showMessage("Opening Google sign-in...","#087e72");
- const provider=new firebase.auth.GoogleAuthProvider();
+
+ const provider = new firebase.auth.GoogleAuthProvider();
+
  try{
   await auth.signInWithPopup(provider);
  }catch(error){
   showMessage(error.message);
+ }finally{
+  btn.disabled = false;
  }
 }
 
 async function resetPassword(){
- const email=document.getElementById("email").value.trim();
+ const email = document.getElementById("email").value.trim();
+
  if(!email){
   showMessage("Enter your email address first.");
   return;
  }
+
  try{
   await auth.sendPasswordResetEmail(email);
   showMessage("Password reset email sent. Check your inbox.","#087e72");
@@ -256,44 +349,20 @@ function logout(){
  auth.signOut();
 }
 
-auth.onAuthStateChanged(user=>{
+auth.onAuthStateChanged(async user => {
  if(user){
-  saveUserProfile(user)
-  .then(() => (async function loadUserProfile(user) {
-  const nameElement = document.getElementById("userName");
-  const emailElement = document.getElementById("userEmail");
-
-  // Pehle Firebase Auth se naam dikhao
-  nameElement.textContent =
-    user.displayName || user.email?.split("@")[0] || "Pocket Money User";
-
-  emailElement.textContent = user.email || "";
-
-  try {
-    const doc = await db.collection("profiles")
-      .doc(user.uid)
-      .get();
-
-    if (doc.exists) {
-      const profile = doc.data();
-
-      nameElement.textContent =
-        profile.name || user.displayName || "Pocket Money User";
-
-      emailElement.textContent =
-        profile.email || user.email || "";
-    }
-  } catch (error) {
-    console.error("Profile load failed:", error);
-  }
-  }user))
-  .catch(error => {
-    console.error("Profile load/save failed:", error);
-  });
-   document.getElementById("loginScreen").classList.add("hidden");
+  document.getElementById("loginScreen").classList.add("hidden");
   document.getElementById("homeScreen").classList.remove("hidden");
   document.getElementById("navigation").classList.remove("hidden");
-  document.getElementById("userEmail").textContent=user.email || "Google account";
+
+  await loadUserProfile(user);
+
+  try{
+   await saveUserProfile(user);
+  }catch(error){
+   console.error("Profile save failed:",error);
+  }
+
  }else{
   document.getElementById("loginScreen").classList.remove("hidden");
   document.getElementById("homeScreen").classList.add("hidden");
@@ -302,11 +371,13 @@ auth.onAuthStateChanged(user=>{
 });
 
 function notice(name){
- alert(name+" will be available after development.");
+ alert(name + " will be available after development.");
 }
+
 function showHome(){
  document.getElementById("homeScreen").classList.remove("hidden");
 }
+
 </script>
 </body>
 </html>
