@@ -104,7 +104,8 @@ footer{text-align:center;color:#81919b;font-size:11px;padding:20px}
 
  <div class="card">
   <h3>My Account</h3>
-  <p class="muted" id="userEmail"></p>
+ <h3 id="userName">Loading...</h3>
+   <p class="muted" id="userEmail"></p>
   <button class="full" onclick="logout()">Logout</button>
  </div>
 
@@ -145,6 +146,22 @@ const db = firebase.firestore();
 let mode = "login";
 
 async function saveUserProfile(user) {
+  
+async function loadUserProfile(user) {
+  const doc = await db.collection("profiles")
+    .doc(user.uid).get();
+
+  if (doc.exists) {
+    const profile = doc.data();
+
+    document.getElementById("userName").textContent =
+      profile.name || "Pocket Money User";
+
+    document.getElementById("userEmail").textContent =
+      profile.email || user.email || "";
+  }
+}
+
   if (!user) return;
 
   const profileRef = db.collection("profiles").doc(user.uid);
@@ -241,8 +258,10 @@ function logout(){
 
 auth.onAuthStateChanged(user=>{
  if(user){
-  saveUserProfile(user).catch(error => {
-    console.error("Profile save failed:", error);
+  saveUserProfile(user)
+  .then(() => loadUserProfile(user))
+  .catch(error => {
+    console.error("Profile load/save failed:", error);
   });
    document.getElementById("loginScreen").classList.add("hidden");
   document.getElementById("homeScreen").classList.remove("hidden");
