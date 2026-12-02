@@ -259,7 +259,34 @@ function logout(){
 auth.onAuthStateChanged(user=>{
  if(user){
   saveUserProfile(user)
-  .then(() => loadUserProfile(user))
+  .then(() => (async function loadUserProfile(user) {
+  const nameElement = document.getElementById("userName");
+  const emailElement = document.getElementById("userEmail");
+
+  // Pehle Firebase Auth se naam dikhao
+  nameElement.textContent =
+    user.displayName || user.email?.split("@")[0] || "Pocket Money User";
+
+  emailElement.textContent = user.email || "";
+
+  try {
+    const doc = await db.collection("profiles")
+      .doc(user.uid)
+      .get();
+
+    if (doc.exists) {
+      const profile = doc.data();
+
+      nameElement.textContent =
+        profile.name || user.displayName || "Pocket Money User";
+
+      emailElement.textContent =
+        profile.email || user.email || "";
+    }
+  } catch (error) {
+    console.error("Profile load failed:", error);
+  }
+  }user))
   .catch(error => {
     console.error("Profile load/save failed:", error);
   });
