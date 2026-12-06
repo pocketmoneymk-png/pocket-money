@@ -9,202 +9,313 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f2f7fa;color:#17334b}
-header{background:linear-gradient(135deg,#102d48,#087e72);color:white;padding:24px 18px 30px;border-radius:0 0 25px 25px}
-.brand{font-size:25px;font-weight:800}
-.tagline{font-size:12px;color:#d5eeee;margin-top:5px}
-.container{padding:18px;max-width:520px;margin:auto}
-.card{background:white;border-radius:16px;padding:17px;margin-bottom:15px;box-shadow:0 4px 15px #17334b0c}
-.balance{background:#164e61;color:white;border-radius:16px;padding:18px}
-.balance small{color:#c8e7e9}
-.amount{font-size:30px;font-weight:bold;margin:9px 0}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
-.stat{background:#ffffff18;padding:12px;border-radius:12px}
-h3{font-size:16px;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.task{border:1px solid #e6edf1;background:white;border-radius:14px;padding:15px 10px;text-align:center;cursor:pointer}
-.task .emoji{font-size:25px;margin-bottom:9px}
-.task strong{font-size:13px;display:block}
-.task small{color:#758795;font-size:11px}
-button{border:0;background:#087e72;color:white;padding:13px;border-radius:11px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5}
-.full{width:100%;margin-top:12px}
-input{width:100%;padding:14px;border:1px solid #dce5eb;border-radius:10px;margin:8px 0 13px;font-size:15px}
-label{font-size:13px;font-weight:bold}
-.login{max-width:420px;margin:35px auto;padding:20px}
-.login h2{margin-bottom:8px}
-.muted{color:#738391;font-size:13px;line-height:1.5}
+body{
+ font-family:Arial,sans-serif;
+ background:#f1f6fa;
+ color:#17334b;
+ min-height:100vh;
+}
 .hidden{display:none!important}
-.link{color:#087e72;text-decoration:underline;cursor:pointer;font-size:13px;margin-top:13px;display:inline-block}
-.google{background:#fff;color:#243746;border:1px solid #dce5eb}
-.message{font-size:13px;margin-top:12px;line-height:1.5;overflow-wrap:anywhere}
-nav{position:sticky;bottom:0;background:white;display:flex;justify-content:space-around;padding:12px 3px;border-top:1px solid #e5ebef}
-nav button{background:white;color:#416174;padding:7px;font-size:11px}
-footer{text-align:center;color:#81919b;font-size:11px;padding:20px}
+button,input{font:inherit}
+button{cursor:pointer;border:0}
+header{
+ background:linear-gradient(120deg,#102d48,#078b78);
+ color:white;padding:30px 20px 35px;
+ border-radius:0 0 28px 28px;
+}
+header h1{font-size:29px;margin-bottom:9px}
+header p{opacity:.9}
+main{padding:18px 15px 95px;max-width:650px;margin:auto}
+.card{
+ background:white;border-radius:16px;padding:18px;
+ margin-bottom:15px;
+ box-shadow:0 3px 14px rgba(20,50,70,.07);
+}
+.card h2{font-size:18px;margin-bottom:13px}
+input{
+ width:100%;padding:13px;margin:7px 0;
+ border:1px solid #d5e0e8;border-radius:10px;
+ outline:none;background:white;
+}
+input:focus{border-color:#078b78}
+.btn{
+ width:100%;padding:13px;border-radius:10px;
+ background:#087e72;color:white;font-weight:bold;
+ margin-top:9px;
+}
+.btn.secondary{background:#102d48}
+.btn.light{background:#e8f5f2;color:#087e72}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.small{text-align:center;font-size:13px;color:#647789;margin-top:12px}
+.link{color:#087e72;font-weight:bold;cursor:pointer}
+.balance{
+ background:linear-gradient(120deg,#102d48,#087e72);
+ color:white;border-radius:17px;padding:20px;
+ margin-bottom:15px;
+}
+.balance p{opacity:.85;font-size:14px}
+.balance h2{font-size:30px;margin:8px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{
+ background:#f1f8f7;padding:15px;border-radius:12px;
+}
+.stat p{font-size:12px;color:#607487}
+.stat h3{margin-top:7px;color:#087e72}
+.task-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.task{
+ background:#f5f9fc;padding:16px 10px;
+ border-radius:13px;text-align:center;
+ border:1px solid #e5edf2;
+}
+.task .emoji{font-size:25px;margin-bottom:8px}
+.task strong{display:block;font-size:14px}
+.task small{display:block;color:#687d8e;margin-top:5px}
+.section{margin-top:19px}
+.profile-row{
+ display:flex;justify-content:space-between;
+ gap:10px;padding:11px 0;border-bottom:1px solid #edf1f4;
+ font-size:14px;overflow-wrap:anywhere;
+}
+.profile-row span:first-child{color:#718294}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ background:white;display:flex;justify-content:space-around;
+ padding:10px 4px calc(10px + env(safe-area-inset-bottom));
+ box-shadow:0 -3px 15px rgba(0,0,0,.08);
+ z-index:5;
+}
+nav button{
+ background:none;color:#536879;font-size:12px;
+ padding:5px 8px;
+}
+nav button span{display:block;font-size:21px;margin-bottom:3px}
+.notice{
+ background:#fff7df;border:1px solid #f1dfa8;
+ color:#725b20;padding:12px;border-radius:10px;
+ font-size:13px;line-height:1.5;
+}
+#authLoading{
+ min-height:75vh;display:flex;flex-direction:column;
+ justify-content:center;align-items:center;text-align:center;
+ color:#087e72;padding:25px;
+}
+#authLoading p{margin-top:9px;color:#647789;font-size:14px}
+#message{
+ display:none;padding:11px;border-radius:9px;
+ margin-top:10px;font-size:13px;
+ background:#fff0f0;color:#a32b2b;
+}
 </style>
 </head>
 
 <body>
 
-<header>
- <div class="brand">Pocket Money</div>
- <div class="tagline">Earn • Complete Tasks • Get Rewards</div>
-</header>
-<div id="authLoading" style="text-align:center;padding:40px;color:#087e72">
-  <h3>Loading Pocket Money...</h3>
-  <p>Please wait</p>
-</div>
-<div id="loginScreen" class="login hidden">
- <div class="card">
-  <h2 id="formTitle">Welcome!</h2>
-  <p class="muted" id="formSubtitle">Login to your Pocket Money account.</p>
-
-  <div id="emailFields">
-   <label>Email Address</label>
-   <input type="email" id="email" placeholder="Enter your email" autocomplete="email">
-
-   <label>Password</label>
-   <input type="password" id="password" placeholder="Enter password" autocomplete="current-password">
-  </div>
-
-  <button class="full" id="emailButton" onclick="emailAction()">Login with Email</button>
-  <button class="full google" id="googleButton" onclick="googleLogin()">Continue with Google</button>
-
-  <div style="text-align:center">
-   <span class="link" id="switchLink" onclick="switchMode()">Create new account</span>
-   <br>
-   <span class="link" onclick="resetPassword()">Forgot password?</span>
-  </div>
-
-  <p id="message" class="message"></p>
- </div>
-</>
-
-<div id="homeScreen" class="container hidden">
-
- <div class="balance">
-  <small>My Cash Balance</small>
-  <div class="amount">Rs. 0.00</div>
-
-  <div class="stats">
-   <div class="stat">
-    <small>Pending Rewards</small>
-    <h3>Rs. 0.00</h3>
-   </div>
-   <div class="stat">
-    <small>Ad Points</small>
-    <h3>0</h3>
-   </div>
-  </div>
-
-  <button class="full" onclick="notice('Withdrawal system is not active yet.')">Withdraw Money</button>
- </div>
-
- <div class="card">
-  <h3>Earn Money</h3>
-
-  <div class="grid">
-   <div class="task" onclick="notice('App Install Tasks')">
-    <div class="emoji">📲</div>
-    <strong>App Install</strong>
-    <small>Explore apps</small>
-   </div>
-
-   <div class="task" onclick="notice('Game Tasks')">
-    <div class="emoji">🎮</div>
-    <strong>Game Tasks</strong>
-    <small>Play and complete</small>
-   </div>
-
-   <div class="task" onclick="notice('Surveys')">
-    <div class="emoji">📝</div>
-    <strong>Surveys</strong>
-    <small>Share opinions</small>
-   </div>
-
-   <div class="task" onclick="notice('Daily Check-in')">
-    <div class="emoji">🎁</div>
-    <strong>Daily Check-in</strong>
-    <small>Daily rewards</small>
-   </div>
-
-   <div class="task" onclick="notice('Referral')">
-    <div class="emoji">👥</div>
-    <strong>Referral</strong>
-    <small>Invite friends</small>
-   </div>
-
-   <div class="task" onclick="notice('Offerwall')">
-    <div class="emoji">💰</div>
-    <strong>Offerwall</strong>
-    <small>Sponsored offers</small>
-   </div>
-
-   <div class="task" onclick="notice('Watch Ads')">
-    <div class="emoji">📺</div>
-    <strong>Watch Ads</strong>
-    <small>Ad rewards</small>
-   </div>
-
-   <div class="task" onclick="notice('Sponsored Challenges')">
-    <div class="emoji">🏆</div>
-    <strong>Challenges</strong>
-    <small>Special tasks</small>
-   </div>
-
-   <div class="task" onclick="notice('Video Tasks')">
-    <div class="emoji">▶️</div>
-    <strong>Video Tasks</strong>
-    <small>Sponsored videos</small>
-   </div>
-
-   <div class="task" onclick="notice('Advertiser Campaigns')">
-    <div class="emoji">📢</div>
-    <strong>Advertise</strong>
-    <small>Promote your brand</small>
-   </div>
-  </div>
- </div>
-
- <div class="card">
-  <h3>My Account</h3>
-  <h3 id="userName">Loading...</h3>
-  <p class="muted" id="userEmail"></p>
-  <button class="full" onclick="logout()">Logout</button>
- </div>
-
- <div class="card">
-  <h3>About Pocket Money</h3>
-  <p class="muted">Owned & Managed by ML x Alone</p>
-  <p class="muted" style="margin-top:7px">Support: pocketmoneymk@gmail.com</p>
- </div>
-
+<!-- LOADING SCREEN -->
+<div id="authLoading">
+ <h2>Pocket Money</h2>
+ <p>Loading your account...</p>
 </div>
 
-<div id="navigation" class="hidden">
- <nav>
-  <button onclick="showHome()">🏠<br>Home</button>
-  <button onclick="notice('My Tasks')">📋<br>Tasks</button>
-  <button onclick="notice('My Wallet')">💳<br>Wallet</button>
-  <button onclick="notice('My Profile')">👤<br>Profile</button>
- </nav>
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="hidden">
+ <header>
+  <h1>Pocket Money</h1>
+  <p>Earn · Complete Tasks · Get Rewards</p>
+ </header>
+
+ <main>
+  <div class="card">
+   <h2 id="authHeading">Sign In</h2>
+
+   <div id="nameField" class="hidden">
+    <input id="nameInput" type="text" placeholder="Your name">
+   </div>
+
+   <input id="emailInput" type="email" placeholder="Email address">
+   <input id="passwordInput" type="password" placeholder="Password">
+
+   <button class="btn" id="emailButton" onclick="emailAuth()">
+    Sign In
+   </button>
+
+   <button class="btn secondary" onclick="googleLogin()">
+    Continue with Google
+   </button>
+
+   <p class="small" id="authSwitch">
+    Don't have an account?
+    <span class="link" onclick="toggleAuth()">Create Account</span>
+   </p>
+
+   <p class="small">
+    <span class="link" onclick="resetPassword()">Forgot Password?</span>
+   </p>
+
+   <div id="message"></div>
+  </div>
+
+  <p class="small">Pocket Money · 18+ only</p>
+ </main>
 </div>
 
-<footer>© 2026 Pocket Money. All Rights Reserved.</footer>
+<!-- HOME SCREEN -->
+<div id="homeScreen" class="hidden">
+ <header>
+  <h1>Pocket Money</h1>
+  <p>Earn · Complete Tasks · Get Rewards</p>
+ </header>
 
+ <main>
+  <div class="balance">
+   <p>Cash Balance</p>
+   <h2>Rs. 0.00</h2>
+   <p>Withdrawable balance</p>
+  </div>
+
+  <div class="card">
+   <div class="stats">
+    <div class="stat">
+     <p>Pending Rewards</p>
+     <h3>Rs. 0.00</h3>
+    </div>
+    <div class="stat">
+     <p>Ad Points</p>
+     <h3>0</h3>
+    </div>
+   </div>
+  </div>
+
+  <div class="card section">
+   <h2>Welcome, <span id="userName">User</span>!</h2>
+   <p style="font-size:14px;color:#647789">
+    Choose a task to explore available earning opportunities.
+   </p>
+  </div>
+
+  <div class="card section">
+   <h2>Available Tasks</h2>
+   <div class="task-grid">
+    <div class="task" onclick="notice('App Install')">
+     <div class="emoji">📲</div>
+     <strong>App Install</strong>
+     <small>Explore apps</small>
+    </div>
+
+    <div class="task" onclick="notice('Game Tasks')">
+     <div class="emoji">🎮</div>
+     <strong>Game Tasks</strong>
+     <small>Play games</small>
+    </div>
+
+    <div class="task" onclick="notice('Surveys')">
+     <div class="emoji">📝</div>
+     <strong>Surveys</strong>
+     <small>Answer questions</small>
+    </div>
+
+    <div class="task" onclick="notice('Daily Check-in')">
+     <div class="emoji">📅</div>
+     <strong>Daily Check-in</strong>
+     <small>Daily activity</small>
+    </div>
+
+    <div class="task" onclick="notice('Referral')">
+     <div class="emoji">👥</div>
+     <strong>Referral</strong>
+     <small>Invite friends</small>
+    </div>
+
+    <div class="task" onclick="notice('Offerwall')">
+     <div class="emoji">🎁</div>
+     <strong>Offerwall</strong>
+     <small>Explore offers</small>
+    </div>
+
+    <div class="task" onclick="notice('Watch Ads')">
+     <div class="emoji">▶️</div>
+     <strong>Watch Ads</strong>
+     <small>Ad opportunities</small>
+    </div>
+
+    <div class="task" onclick="notice('Video Tasks')">
+     <div class="emoji">🎬</div>
+     <strong>Video Tasks</strong>
+     <small>Sponsored videos</small>
+    </div>
+
+    <div class="task" onclick="notice('Sponsored Challenges')">
+     <div class="emoji">🏆</div>
+     <strong>Challenges</strong>
+     <small>Sponsored tasks</small>
+    </div>
+
+    <div class="task" onclick="notice('YouTube Promotion')">
+     <div class="emoji">📺</div>
+     <strong>YouTube</strong>
+     <small>Discover content</small>
+    </div>
+   </div>
+  </div>
+
+  <div class="card section">
+   <h2>Wallet</h2>
+   <p style="font-size:14px;color:#647789;margin-bottom:8px">
+    Minimum withdrawal: Rs.100
+   </p>
+   <p style="font-size:14px;color:#647789;margin-bottom:8px">
+    Withdrawal request fee: 5%
+   </p>
+   <button class="btn" onclick="notice('Withdraw')">Withdraw</button>
+   <button class="btn light" onclick="notice('Transaction History')">
+    Transaction History
+   </button>
+  </div>
+
+  <div class="card section">
+   <h2>Important</h2>
+   <div class="notice">
+    Rewards and withdrawals are not active yet. Do not expect real payments
+    until verified campaigns, reward systems and payment integrations are
+    completed.
+   </div>
+  </div>
+
+  <div class="card section">
+   <h2>My Account</h2>
+   <div class="profile-row">
+    <span>Name</span><strong id="accountName">Loading...</strong>
+   </div>
+   <div class="profile-row">
+    <span>Email</span><strong id="accountEmail">Loading...</strong>
+   </div>
+   <button class="btn secondary" onclick="logout()">Logout</button>
+  </div>
+ </main>
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+<nav id="navigation" class="hidden">
+ <button onclick="showHome()"><span>⌂</span>Home</button>
+ <button onclick="showTasks()"><span>▦</span>Tasks</button>
+ <button onclick="showWallet()"><span>💰</span>Wallet</button>
+ <button onclick="showAccount()"><span>👤</span>Account</button>
+</nav>
+
+<!-- FIREBASE SDK -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-
+/* FIREBASE CONFIG */
 const firebaseConfig = {
  apiKey: "AIzaSyB3kbVF48RyEcwdU8Le_uxTKOkij4_H7MA",
  authDomain: "pocket-money-4bf74.firebaseapp.com",
  projectId: "pocket-money-4bf74",
  storageBucket: "pocket-money-4bf74.firebasestorage.app",
  messagingSenderId: "217817261137",
- appId: "1:217817261137:web:3a96ebd77461c0e54a8470"
+ appId: "1:217817261137:web:3a96ebd77461c0e54a8470",
+ measurementId: "G-2XRWPS4H1X"
 };
 
 firebase.initializeApp(firebaseConfig);
@@ -212,85 +323,66 @@ firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
 
-let mode = "login";
+let isSignup = false;
+let currentUser = null;
 
-function showMessage(text,color="#b42318"){
- const el = document.getElementById("message");
- el.style.color = color;
- el.textContent = text;
-}
+/* SCREEN HELPERS */
+function showScreen(screen){
+ document.getElementById("authLoading").classList.add("hidden");
+ document.getElementById("loginScreen").classList.add("hidden");
+ document.getElementById("homeScreen").classList.add("hidden");
+ document.getElementById("navigation").classList.add("hidden");
 
-async function saveUserProfile(user){
- if(!user) return;
-
- const profileRef = db.collection("profiles").doc(user.uid);
- const snapshot = await profileRef.get();
-
- if(!snapshot.exists){
-  await profileRef.set({
-   uid: user.uid,
-   name: user.displayName || "",
-   email: user.email || "",
-   createdAt: firebase.firestore.FieldValue.serverTimestamp()
-  });
+ if(screen === "login"){
+  document.getElementById("loginScreen").classList.remove("hidden");
+ }
+ if(screen === "home"){
+  document.getElementById("homeScreen").classList.remove("hidden");
+  document.getElementById("navigation").classList.remove("hidden");
  }
 }
 
-async function loadUserProfile(user){
- const nameElement = document.getElementById("userName");
- const emailElement = document.getElementById("userEmail");
-
- nameElement.textContent =
-  user.displayName || user.email?.split("@")[0] || "Pocket Money User";
-
- emailElement.textContent = user.email || "";
-
- try{
-  const doc = await db.collection("profiles")
-   .doc(user.uid)
-   .get();
-
-  if(doc.exists){
-   const profile = doc.data();
-
-   nameElement.textContent =
-    profile.name || user.displayName || "Pocket Money User";
-
-   emailElement.textContent =
-    profile.email || user.email || "";
-  }
- }catch(error){
-  console.error("Profile load failed:",error);
- }
+function showMessage(message){
+ const box = document.getElementById("message");
+ box.textContent = message;
+ box.style.display = "block";
 }
 
-function switchMode(){
- mode = mode === "login" ? "signup" : "login";
+function clearMessage(){
+ const box = document.getElementById("message");
+ box.textContent = "";
+ box.style.display = "none";
+}
 
- document.getElementById("formTitle").textContent =
-  mode === "signup" ? "Create Account" : "Welcome!";
+/* SIGN IN / SIGN UP SWITCH */
+function toggleAuth(){
+ isSignup = !isSignup;
+ clearMessage();
 
- document.getElementById("formSubtitle").textContent =
-  mode === "signup" ? "Register with your email." : "Login to your account.";
+ document.getElementById("authHeading").textContent =
+  isSignup ? "Create Account" : "Sign In";
 
  document.getElementById("emailButton").textContent =
-  mode === "signup" ? "Create Account" : "Login with Email";
+  isSignup ? "Create Account" : "Sign In";
 
- document.getElementById("switchLink").textContent =
-  mode === "signup" ? "Already have an account? Login" : "Create new account";
+ document.getElementById("nameField").classList.toggle("hidden",!isSignup);
 
- document.getElementById("password").autocomplete =
-  mode === "signup" ? "new-password" : "current-password";
-
- showMessage("");
+ document.getElementById("authSwitch").innerHTML =
+  isSignup
+  ? 'Already have an account? <span class="link" onclick="toggleAuth()">Sign In</span>'
+  : 'Don\\'t have an account? <span class="link" onclick="toggleAuth()">Create Account</span>';
 }
 
-async function emailAction(){
- const email = document.getElementById("email").value.trim();
- const password = document.getElementById("password").value;
+/* EMAIL AUTHENTICATION */
+async function emailAuth(){
+ clearMessage();
+
+ const email = document.getElementById("emailInput").value.trim();
+ const password = document.getElementById("passwordInput").value;
+ const name = document.getElementById("nameInput").value.trim();
 
  if(!email || !password){
-  showMessage("Please enter your email and password.");
+  showMessage("Please enter email and password.");
   return;
  }
 
@@ -299,41 +391,51 @@ async function emailAction(){
   return;
  }
 
- const btn = document.getElementById("emailButton");
- btn.disabled = true;
- showMessage("Please wait...","#087e72");
+ if(isSignup && !name){
+  showMessage("Please enter your name.");
+  return;
+ }
+
+ const button = document.getElementById("emailButton");
+ button.disabled = true;
+ button.textContent = "Please wait...";
 
  try{
-  if(mode === "signup"){
-   await auth.createUserWithEmailAndPassword(email,password);
+  if(isSignup){
+   const result = await auth.createUserWithEmailAndPassword(email,password);
+
+   await result.user.updateProfile({
+    displayName:name
+   });
+
   }else{
    await auth.signInWithEmailAndPassword(email,password);
   }
  }catch(error){
   showMessage(error.message);
  }finally{
-  btn.disabled = false;
+  button.disabled = false;
+  button.textContent = isSignup ? "Create Account" : "Sign In";
  }
 }
 
+/* GOOGLE LOGIN */
 async function googleLogin(){
- const btn = document.getElementById("googleButton");
- btn.disabled = true;
- showMessage("Opening Google sign-in...","#087e72");
-
- const provider = new firebase.auth.GoogleAuthProvider();
+ clearMessage();
 
  try{
+  const provider = new firebase.auth.GoogleAuthProvider();
   await auth.signInWithPopup(provider);
  }catch(error){
   showMessage(error.message);
- }finally{
-  btn.disabled = false;
  }
 }
 
+/* PASSWORD RESET */
 async function resetPassword(){
- const email = document.getElementById("email").value.trim();
+ clearMessage();
+
+ const email = document.getElementById("emailInput").value.trim();
 
  if(!email){
   showMessage("Enter your email address first.");
@@ -342,45 +444,117 @@ async function resetPassword(){
 
  try{
   await auth.sendPasswordResetEmail(email);
-  showMessage("Password reset email sent. Check your inbox.","#087e72");
+  showMessage("Password reset email sent. Check your inbox.");
  }catch(error){
   showMessage(error.message);
  }
 }
 
-function logout(){
- auth.signOut();
+/* CREATE PROFILE ONLY IF IT DOES NOT EXIST */
+async function saveUserProfile(user){
+ const profileRef = db.collection("profiles").doc(user.uid);
+ const snapshot = await profileRef.get();
+
+ if(!snapshot.exists){
+  await profileRef.set({
+   uid:user.uid,
+   name:user.displayName || "User",
+   email:user.email || "",
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+ }
 }
 
-auth.onAuthStateChanged(async user => {
- if(user){document.getElementById("authLoading").classList.add("hidden");
-  document.getElementById("loginScreen").classList.add("hidden");
-  document.getElementById("homeScreen").classList.remove("hidden");
-  document.getElementById("navigation").classList.remove("hidden");
+/* LOAD USER PROFILE */
+async function loadUserProfile(user){
+ const profileRef = db.collection("profiles").doc(user.uid);
+ let snapshot = await profileRef.get();
 
-  await loadUserProfile(user);
+ if(!snapshot.exists){
+  await saveUserProfile(user);
+  snapshot = await profileRef.get();
+ }
+
+ if(snapshot.exists){
+  const data = snapshot.data();
+  const name = data.name || user.displayName || "User";
+
+  document.getElementById("userName").textContent = name;
+  document.getElementById("accountName").textContent = name;
+  document.getElementById("accountEmail").textContent =
+   data.email || user.email || "";
+ }else{
+  throw new Error("Your profile could not be loaded.");
+ }
+}
+
+/* AUTH STATE LISTENER */
+auth.onAuthStateChanged(async user => {
+ currentUser = user;
+
+ if(user){
+  showScreen("home");
 
   try{
-   await saveUserProfile(user);
+   await loadUserProfile(user);
   }catch(error){
-   console.error("Profile save failed:",error);
+   console.error("Profile loading error:",error);
+   document.getElementById("userName").textContent =
+    user.displayName || "User";
+   document.getElementById("accountName").textContent =
+    user.displayName || "User";
+   document.getElementById("accountEmail").textContent =
+    user.email || "";
+   alert("Profile loading problem: " + error.message);
   }
 
- }else{document.getElementById("authLoading").classList.add("hidden");
-  document.getElementById("loginScreen").classList.remove("hidden");
-  document.getElementById("homeScreen").classList.add("hidden");
-  document.getElementById("navigation").classList.add("hidden");
+ }else{
+  showScreen("login");
  }
 });
 
+/* LOGOUT */
+async function logout(){
+ try{
+  await auth.signOut();
+ }catch(error){
+  alert(error.message);
+ }
+}
+
+/* NAVIGATION */
+function showHome(){
+ window.scrollTo(0,0);
+}
+
+function showTasks(){
+ document.querySelector(".task-grid").scrollIntoView({
+  behavior:"smooth",
+  block:"center"
+ });
+}
+
+function showWallet(){
+ const cards = document.querySelectorAll(".card");
+ cards[cards.length-2].scrollIntoView({
+  behavior:"smooth",
+  block:"center"
+ });
+}
+
+function showAccount(){
+ const cards = document.querySelectorAll(".card");
+ cards[cards.length-1].scrollIntoView({
+  behavior:"smooth",
+  block:"center"
+ });
+}
+
+/* PLACEHOLDER TASK ACTION */
 function notice(name){
  alert(name + " will be available after development.");
 }
-
-function showHome(){
- document.getElementById("homeScreen").classList.remove("hidden");
-}
-
 </script>
+
 </body>
 </html>
