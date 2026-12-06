@@ -50,8 +50,11 @@ footer{text-align:center;color:#81919b;font-size:11px;padding:20px}
  <div class="brand">Pocket Money</div>
  <div class="tagline">Earn • Complete Tasks • Get Rewards</div>
 </header>
-
-<div id="loginScreen" class="login">
+<div id="authLoading" style="text-align:center;padding:40px;color:#087e72">
+  <h3>Loading Pocket Money...</h3>
+  <p>Please wait</p>
+</div>
+<div id="loginScreen" class="login hidden">
  <div class="card">
   <h2 id="formTitle">Welcome!</h2>
   <p class="muted" id="formSubtitle">Login to your Pocket Money account.</p>
@@ -75,7 +78,7 @@ footer{text-align:center;color:#81919b;font-size:11px;padding:20px}
 
   <p id="message" class="message"></p>
  </div>
-</div>
+</>
 
 <div id="homeScreen" class="container hidden">
 
@@ -350,7 +353,7 @@ function logout(){
 }
 
 auth.onAuthStateChanged(async user => {
- if(user){
+ if(user){document.getElementById("authLoading").classList.add("hidden");
   document.getElementById("loginScreen").classList.add("hidden");
   document.getElementById("homeScreen").classList.remove("hidden");
   document.getElementById("navigation").classList.remove("hidden");
@@ -363,7 +366,7 @@ auth.onAuthStateChanged(async user => {
    console.error("Profile save failed:",error);
   }
 
- }else{
+ }else{document.getElementById("authLoading").classList.add("hidden");
   document.getElementById("loginScreen").classList.remove("hidden");
   document.getElementById("homeScreen").classList.add("hidden");
   document.getElementById("navigation").classList.add("hidden");
